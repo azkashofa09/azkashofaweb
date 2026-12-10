@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Untuk orang sepesial ❤️</title>
+
+    <!-- FONT GOOGLE -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <style>
+
+        /* PENGATURAN DASAR */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ffe0eb, #ffc1d6, #fff0f5);
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            color: #71384f;
+        }
+
+        /* CONTAINER UTAMA */
+        .container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .small-title {
+            letter-spacing: 4px;
+            font-size: 11px;
+            color: #c15d83;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            color: #a63864;
+        }
+
+        .subtitle {
+            margin-top: 12px;
+            font-size: 13px;
+            color: #94516d;
+        }
+
+        /* DESAIN AMPLOP */
+        .envelope {
+            position: relative;
+            width: 220px;
+            height: 145px;
+            margin-top: 75px;
+            cursor: pointer;
+            transition: 0.5s;
+        }
+
+        .envelope:hover {
+            transform: translateY(-8px);
+        }
+
+        .envelope-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: #f7a5c2;
+            border-radius: 8px;
+        }
+
+        .letter {
+            position: absolute;
+            background: #fffafc;
+            width: 190px;
+            height: 125px;
+            left: 15px;
+            top: 10px;
+            border-radius: 5px;
+            z-index: 1;
+            padding: 15px;
+            transition: 0.7s;
+        }
+
+        .letter span {
+            font-size: 30px;
+        }
+
+        .letter p {
+            font-size: 13px;
+        }
+
+        .envelope-front {
+            position: absolute;
+            width: 0;
+            height: 0;
+            bottom: 0;
+            border-left: 110px solid transparent;
+            border-right: 110px solid transparent;
+            border-bottom: 85px solid #ed80a8;
+            z-index: 3;
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            width: 0;
+            height: 0;
+            border-left: 110px solid transparent;
+            border-right: 110px solid transparent;
+            border-top: 80px solid #f9b0c9;
+            transform-origin: top;
+            transition: 0.6s;
+            z-index: 4;
+        }
+
+        /* ANIMASI MEMBUKA AMPLOP */
+        .envelope.open .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 0;
+        }
+
+        .envelope.open .letter {
+            transform: translateY(-110px);
+        }
+
+        .click-text {
+            margin-top: 30px;
+            font-size: 12px;
+            color: #a34d70;
+        }
+
+        /* ISI SURAT CINTA */
+        .letter-content {
+            display: none;
+            max-width: 550px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 35px 30px;
+            margin-top: 60px;
+            border-radius: 20px;
+            box-shadow: 0 10px 35px rgba(177, 75, 115, 0.15);
+            line-height: 1.9;
+        }
+
+        .letter-content.show {
+            display: block;
+            animation: fadeIn 1s ease;
+        }
+
+        .letter-content h2 {
+            font-family: 'Playfair Display', serif;
+            color: #bd4e7b;
+            margin-bottom: 25px;
+            font-size: 25px;
+        }
+
+        .letter-content p {
+            font-size: 13px;
+            margin-bottom: 18px;
+        }
+
+        .letter-content h3 {
+            color: #c23e78;
+            margin-top: 25px;
+        }
+
+        .closing {
+            margin-top: 30px;
+        }
+
+        /* HATI BESAR */
+        .big-heart {
+            font-size: 45px;
+            margin-top: 20px;
+            animation: heartbeat 1s infinite;
+        }
+
+        /* ANIMASI SURAT */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ANIMASI DETAK JANTUNG */
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.2);
+            }
+        }
+
+        /* HATI BERJATUHAN */
+        .heart {
+            position: fixed;
+            top: -20px;
+            color: #e75b91;
+            animation: fall linear forwards;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* FOOTER */
+        footer {
+            margin-top: 60px;
+            font-size: 11px;
+            color: #a34d70;
+        }
+
+        /* RESPONSIVE HP */
+        @media (max-width: 600px) {
+
+            h1 {
+                font-size: 32px;
+            }
+
+            .letter-content {
+                padding: 25px 20px;
+            }
+
+            .letter-content h2 {
+                font-size: 21px;
+            }
+
+            .letter-content p {
+                font-size: 12px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- BAGIAN UTAMA -->
+    <main class="container">
+
+        <p class="small-title">A SPECIAL LETTER FOR YOU</p>
+
+        <h1>Hai, aurel ❤️</h1>
+
+        <p class="subtitle">
+            Ada sesuatu yang ingin aku sampaikan kepadamu...
+        </p>
+
+        <!-- AMPLOP SURAT -->
+        <div class="envelope" id="envelope" onclick="openLetter()">
+
+            <div class="envelope-back"></div>
+
+            <div class="letter">
+                <span>💌</span>
+                <p>Untuk Kamu</p>
+            </div>
+
+            <div class="envelope-front"></div>
+
+            <div class="envelope-flap"></div>
+
+        </div>
+
+        <p class="click-text" id="clickText">
+            Klik amplopnya untuk membuka surat ❤️
+        </p>
+
+        <!-- ISI SURAT -->
+        <section class="letter-content" id="letterContent">
+
+            <h2>Untuk Kamu, aurel </h2>
+
+            <p>
+                hay, aku tahu mungkin hari-harimu tidak selalu mudah.
+                Ada kalanya kamu merasa lelah, kecewa, bahkan ingin menyerah.
+            </p>
+
+            <p>
+                Tapi aku mau kamu tahu satu hal:
+                kamu sudah melakukan yang terbaik sampai hari ini.
+                Jangan terlalu keras kepada dirimu sendiri, ya.
+            </p>
+
+            <p>
+                Kalau hari ini terasa berat, istirahatlah sebentar.
+                Tidak apa-apa berjalan perlahan, yang penting jangan
+                berhenti memperjuangkan apa yang kamu impikan.
+            </p>
+
+            <p>
+                Aku percaya kamu bisa melewati semuanya.
+                Aku akan selalu mendukung setiap langkahmu,
+                mendengarkan ceritamu, dan menjadi tempatmu pulang.
+            </p>
+
+            <p>
+                Jangan pernah merasa sendirian, karena ada aku
+                yang selalu mendoakan kebahagiaanmu.
+            </p>
+
+            <h3>Semangat terus, aurel! 🌷</h3>
+
+            <p class="closing">
+                Dengan penuh cinte,<br>
+                <b>Orang yang selalu mengagumimu ❤️</b>
+            </p>
+
+            <div class="big-heart">❤️</div>
+
+        </section>
+
+        <footer>
+            Made with love, just for you ♡
+        </footer>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        // FUNGSI MEMBUKA SURAT
+        function openLetter() {
+
+            const envelope = document.getElementById("envelope");
+            const content = document.getElementById("letterContent");
+            const clickText = document.getElementById("clickText");
+
+            // Mencegah surat dibuka berulang kali
+            if (envelope.classList.contains("open")) {
+                return;
+            }
+
+            // Membuka animasi amplop
+            envelope.classList.add("open");
+
+            // Menampilkan isi surat setelah animasi
+            setTimeout(() => {
+
+                content.classList.add("show");
+
+                clickText.innerHTML =
+                    "Surat kecil dari seseorang yang mencintaimu ❤️";
+
+                // Scroll otomatis menuju surat
+                content.scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
+
+            }, 700);
+        }
+
+
+        // FUNGSI MEMBUAT HATI BERJATUHAN
+        function createHeart() {
+
+            const heart = document.createElement("div");
+
+            heart.classList.add("heart");
+            heart.innerHTML = "♥";
+
+            // Posisi hati secara acak
+            heart.style.left = Math.random() * 100 + "vw";
+
+            // Ukuran hati secara acak
+            heart.style.fontSize =
+                Math.random() * 20 + 10 + "px";
+
+            // Kecepatan animasi hati
+            heart.style.animationDuration =
+                Math.random() * 3 + 3 + "s";
+
+            // Memasukkan hati ke halaman
+            document.body.appendChild(heart);
+
+            // Menghapus hati setelah animasi selesai
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+
+        // Membuat hati setiap 400 milidetik
+        setInterval(createHeart, 400);
+
+    </script>
+
+</body>
+</html>
